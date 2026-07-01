@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" data-app="Xyris">
+    <defs>
+    </defs>
+    <rect fill="rgb(243, 245, 247)" stroke="#000000" stroke-width="0" x="0" y="0" width="16" height="16">
+    </rect>
+    <path d="M 0 5 L 8 3 L 16 5 L 16 13 L 8 11 L 0 13 Z" fill="rgb(180, 180, 180)" stroke="#000000" stroke-width="0" transform="">
+    </path>
+</svg>

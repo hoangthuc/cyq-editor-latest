@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script>
+      ;(function () {
+        var key = 'editorChromeTheme'
+        var stored = localStorage.getItem(key)
+        var theme = stored === 'dark-unified' ? 'dark-unified' : 'light-toolbar'
+        document.documentElement.dataset.editorTheme = theme
+      })()
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYQ2023 Editor</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>

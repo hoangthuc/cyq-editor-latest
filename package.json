@@ -1,0 +1,38 @@
+{
+  "name": "cyq2023-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run i18n:check && vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "i18n:export": "node scripts/export-languages.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:add-locale": "node scripts/i18n-add-locale.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "axios": "^1.18.0",
+    "fabric": "^7.4.0",
+    "flowbite": "^4.0.2",
+    "fontkit": "^2.0.4",
+    "paper": "^0.12.18",
+    "pinia": "^3.0.4",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.38",
+    "vue-i18n": "^10.0.8",
+    "warpjs": "^1.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/node": "^25.9.3",
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "tailwindcss": "^4.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vue-tsc": "^3.3.5"
+  }
+}

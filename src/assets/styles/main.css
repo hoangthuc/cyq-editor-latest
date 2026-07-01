@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+@plugin 'flowbite/plugin';
+@source '../../../node_modules/flowbite';
+
+/*
+  Theme tokens lấy từ source cũ (longrun-editor):
+  - header bg  : #266382  (assets/css/header.css)
+  - dark panel : #262730  (assets/main.css .menu-left / component-sidebar.css)
+  - darker     : #1A1C22  (search field)
+  - border     : #363742
+  - accent     : #FBB03B
+*/
+@theme {
+  --color-editor-header: #266382;
+  --color-editor-header-dark: #0d2c3b;
+  --color-editor-dark: #262730;
+  --color-editor-panel: #1f2029;
+  --color-editor-darker: #1a1c22;
+  --color-editor-border: #363742;
+  --color-editor-accent: #fbb03b;
+  --color-editor-active: #2cabec;
+  --color-editor-canvas-bg: #e9eef2;
+
+  --color-shell-bg: var(--shell-bg);
+  --color-shell-surface: var(--shell-surface);
+  --color-shell-border: var(--shell-border);
+  --color-shell-text: var(--shell-text);
+  --color-shell-muted: var(--shell-text-muted);
+  --color-shell-subtle: var(--shell-text-subtle);
+  --color-shell-field: var(--shell-field-bg);
+  --color-chrome-bg: var(--chrome-bg);
+  --color-chrome-border: var(--chrome-border);
+  --color-chrome-text: var(--chrome-text);
+  --color-chrome-muted: var(--chrome-text-muted);
+  --color-panel-bg: var(--panel-bg);
+  --color-panel-text: var(--panel-text);
+  --color-panel-muted: var(--panel-text-muted);
+  --color-panel-subtle: var(--panel-text-subtle);
+  --color-panel-border: var(--panel-border);
+  --color-fab-bg: var(--fab-bg);
+  --color-fab-text: var(--fab-text);
+}
+
+/* Default preset: Light toolbar — shell + chrome + panel đồng bộ sáng */
+:root,
+[data-editor-theme='light-toolbar'] {
+  --shell-bg: #ffffff;
+  --shell-surface: #f8f9fb;
+  --shell-border: #e5e7eb;
+  --shell-text: #111827;
+  --shell-text-muted: rgba(17, 24, 39, 0.55);
+  --shell-text-subtle: rgba(17, 24, 39, 0.38);
+  --shell-hover: rgba(38, 99, 130, 0.08);
+  --shell-active: #2cabec;
+  --shell-active-muted: rgba(44, 171, 236, 0.12);
+  --shell-field-bg: #f3f4f6;
+  --shell-btn-bg: #266382;
+  --shell-btn-hover: #1e5169;
+  --shell-btn-text: #ffffff;
+
+  --chrome-bg: #ffffff;
+  --chrome-border: #e5e7eb;
+  --chrome-text: #111827;
+  --chrome-text-muted: #6b7280;
+  --chrome-hover: rgba(38, 99, 130, 0.12);
+  --chrome-hover-active: rgba(38, 99, 130, 0.2);
+  --chrome-focus-ring: rgba(38, 99, 130, 0.25);
+
+  --panel-bg: #ffffff;
+  --panel-text: #111827;
+  --panel-text-muted: rgba(17, 24, 39, 0.6);
+  --panel-text-subtle: rgba(17, 24, 39, 0.4);
+  --panel-border: #eeeeee;
+  --panel-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  --fab-bg: #ffffff;
+  --fab-text: #374151;
+  --fab-border: #e5e7eb;
+  --fab-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  --canvas-bg: #e9eef2;
+  --shell-scrollbar-thumb: #c5c9d2;
+}
+
+[data-editor-theme='dark-unified'] {
+  --shell-bg: #1e1f26;
+  --shell-surface: #282a33;
+  --shell-border: #3a3c48;
+  --shell-text: #ffffff;
+  --shell-text-muted: rgba(255, 255, 255, 0.65);
+  --shell-text-subtle: rgba(255, 255, 255, 0.38);
+  --shell-hover: rgba(255, 255, 255, 0.06);
+  --shell-active: #2cabec;
+  --shell-active-muted: rgba(44, 171, 236, 0.14);
+  --shell-field-bg: #23252e;
+  --shell-btn-bg: #0d2c3b;
+  --shell-btn-hover: #1a4a63;
+  --shell-btn-text: #ffffff;
+  --shell-scrollbar-thumb: #4b4c57;
+
+  --chrome-bg: var(--shell-surface);
+  --chrome-border: var(--shell-border);
+  --chrome-text: #ffffff;
+  --chrome-text-muted: rgba(255, 255, 255, 0.55);
+  --chrome-hover: rgba(255, 255, 255, 0.08);
+  --chrome-hover-active: rgba(255, 255, 255, 0.14);
+  --chrome-focus-ring: rgba(44, 171, 236, 0.35);
+
+  --panel-bg: #2f313c;
+  --panel-text: #ffffff;
+  --panel-text-muted: rgba(255, 255, 255, 0.6);
+  --panel-text-subtle: rgba(255, 255, 255, 0.4);
+  --panel-border: #3a3c48;
+  --panel-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+  --fab-bg: #2f313c;
+  --fab-text: #f3f4f6;
+  --fab-border: #3a3c48;
+  --fab-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+:root {
+  font-family:
+    'Roboto', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+}
+
+@media (max-width: 767px) {
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+img {
+  display: inline;
+}
+
+/* Panel / chrome shadow */
+.panel-shadow {
+  box-shadow: var(--panel-shadow);
+}
+
+/* Shell controls — nút Save/Create, select, toggle trong sidebar */
+.shell-btn {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  background-color: var(--shell-btn-bg);
+  padding: 0.375rem 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--shell-btn-text);
+  transition: background-color 0.15s ease;
+}
+
+.shell-btn:hover {
+  background-color: var(--shell-btn-hover);
+}
+
+.shell-control {
+  width: 100%;
+  border-radius: 0.25rem;
+  border: 1px solid var(--shell-border);
+  background-color: var(--shell-field-bg);
+  padding: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--shell-text);
+  outline: none;
+}
+
+.shell-control:hover {
+  background-color: var(--shell-hover);
+}
+
+/* Logo strip — căn chiều cao với ElementHeadBar (40px) */
+.shell-logo {
+  display: flex;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--shell-border);
+  background-color: var(--shell-bg);
+}
+
+/* FAB Layer / Pages trên canvas */
+.editor-fab {
+  display: flex;
+  height: 52px;
+  width: 52px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--fab-border);
+  background-color: var(--fab-bg);
+  box-shadow: var(--fab-shadow);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.editor-fab:hover {
+  border-color: var(--shell-active);
+  box-shadow: 0 4px 12px rgba(44, 171, 236, 0.18);
+}
+
+.editor-fab__label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--fab-text);
+}
+
+[data-editor-theme='dark-unified'] .editor-fab img {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+/* Icon sidebar: SVG trắng → tối trên nền sáng */
+[data-editor-theme='light-toolbar'] .menu-left-item img,
+[data-editor-theme='light-toolbar'] .elements-tab img,
+[data-editor-theme='light-toolbar'] .mobile-nav-item img {
+  filter: brightness(0);
+  opacity: 0.5;
+}
+
+[data-editor-theme='light-toolbar'] .menu-left-item--active img,
+[data-editor-theme='light-toolbar'] .elements-tab--active img,
+[data-editor-theme='light-toolbar'] .mobile-nav-item--active img {
+  opacity: 0.85;
+}
+
+/* Icon mobile bottom nav: trắng/muted trên nền dark (Layer, Pages, …) */
+[data-editor-theme='dark-unified'] .mobile-nav-item img {
+  filter: brightness(0) invert(1);
+  opacity: 0.65;
+}
+
+[data-editor-theme='dark-unified'] .mobile-nav-item--active img {
+  opacity: 1;
+}
+
+[data-editor-theme='light-toolbar'] .menu-left .logo img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Scrollbar theo theme */
+.editor-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--shell-scrollbar-thumb, #4b4c57) transparent;
+}
+.editor-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.editor-scroll::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--shell-scrollbar-thumb, #4b4c57);
+}
+.editor-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Invert toolbar icons in dark unified (not thumbnails / swatches) */
+[data-editor-theme='dark-unified'] .component-head .item-head-span img,
+[data-editor-theme='dark-unified'] .component-tool .close img,
+[data-editor-theme='dark-unified'] .layer-panel-body .close img,
+[data-editor-theme='dark-unified'] .component-sidebar .close img {
+  filter: brightness(0) invert(1);
+}
+
+/* Invert tool panel UI icons in dark unified */
+[data-editor-theme='dark-unified'] .component-tool .tool-effect-text img,
+[data-editor-theme='dark-unified'] .component-tool .tool-transformation img,
+[data-editor-theme='dark-unified'] .component-tool .tool-font img {
+  filter: brightness(0) invert(1);
+}
+
+[data-editor-theme='dark-unified'] .component-tool .tool-effect-text img.border-editor-accent,
+[data-editor-theme='dark-unified'] .component-tool .tool-transformation img.border-editor-accent {
+  filter: none;
+}

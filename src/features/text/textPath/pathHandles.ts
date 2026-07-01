@@ -747,6 +747,7 @@ export function clearPathHandles(obj: FabricObject | null): void {
   delete t.handleDoubleClick
   delete t.handleDeselected
   delete t.handleKeyEvent
+  t.setCoords?.()
   t.canvas?.requestRenderAll()
 }
 
